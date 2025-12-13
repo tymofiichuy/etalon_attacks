@@ -31,14 +31,14 @@ bool random_search::trial(const string& candidate){
 
     memcpy(&cmp_cand, &cand_hash[30], sizeof(cmp_cand));
 
-    return cmp_trg == cmp_cand;
+    return (cmp_trg == cmp_cand);
 }
 
 void random_search::search_inc(std::vector<std::string>& to, int iter, int fuse){
     if(target.init_msg.empty()){
         throw runtime_error("empty message");
     }
-    
+
     to.clear();
     to.reserve(iter);
     to.push_back(target.init_msg);
@@ -46,7 +46,7 @@ void random_search::search_inc(std::vector<std::string>& to, int iter, int fuse)
     string candidate;
     int curr = 0, f_counter = 0;
     while(curr < iter){
-        candidate = target.concat_num(curr);
+        candidate = target.concat_num(f_counter);
         if(trial(candidate)){
             if(count(to.begin(), to.end(), candidate)==0){
                 to.push_back(candidate);
@@ -55,7 +55,7 @@ void random_search::search_inc(std::vector<std::string>& to, int iter, int fuse)
         }
         f_counter++;
         if(f_counter>fuse){
-            cerr << "fuse lock";
+            throw runtime_error("fuse lock");
             break;
         }
     }
@@ -82,8 +82,7 @@ void random_search::search_alt(std::vector<std::string>& to, int iter, int fuse)
         }
         f_counter++;
         if(f_counter>fuse){
-            cerr << "fuse lock";
-            break;
+            throw runtime_error("fuse lock");
         }
     }
 }

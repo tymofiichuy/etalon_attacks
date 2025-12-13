@@ -8,7 +8,8 @@ set(SOURCE_DIR ${CMAKE_SOURCE_DIR}/src)
 set(MAIN_DIR ${CMAKE_SOURCE_DIR}/main)
 
 set(SOURCES
-
+    ${SOURCE_DIR}/message.cpp
+    ${SOURCE_DIR}/random_search.cpp
 )
 
 find_package(cryptopp CONFIG REQUIRED)
