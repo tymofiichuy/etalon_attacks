@@ -6,6 +6,7 @@
 #include <map>
 #include <vector>
 #include <random>
+#include <algorithm>
 
 class message{
 private:
@@ -33,14 +34,16 @@ private:
     CryptoPP::SHA3_256 hash_f;
 
     message target;
-    std::byte trg_hash[32];
+    CryptoPP::byte trg_hash[32];
+    uint16_t cmp_trg;
 
-    bool trial(std::string candidate); 
+    bool trial(const std::string& candidate); 
 public:
-    void set_target(std::string trg);
+    void set_target(const std::string& trg);
 
     //ensure that 'to' has enough space! (32 bytes)
-    void get_trg_hash(std::byte* to);
+    void get_trg_hash(CryptoPP::byte* to);
 
-    void search(std::vector<std::string>& to, int iter, int precision);
+    void search_inc(std::vector<std::string>& to, int iter, int fuse = 1<<20);
+    void search_alt(std::vector<std::string>& to, int iter, int fuse = 1<<20);
 };
