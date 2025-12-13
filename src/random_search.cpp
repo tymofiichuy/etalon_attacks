@@ -56,7 +56,6 @@ void random_search::search_inc(std::vector<std::string>& to, int iter, int fuse)
         f_counter++;
         if(f_counter>fuse){
             throw runtime_error("fuse lock");
-            break;
         }
     }
 }

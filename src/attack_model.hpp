@@ -29,6 +29,13 @@ public:
     message();
 };
 
+struct collision{
+    std::string first;
+    std::string second;
+
+    void reset();
+};
+
 class random_search{
 private:
     CryptoPP::SHA3_256 hash_f;
@@ -46,4 +53,26 @@ public:
 
     void search_inc(std::vector<std::string>& to, int iter, int fuse = 1<<20);
     void search_alt(std::vector<std::string>& to, int iter, int fuse = 1<<20);
+};
+
+class birthday_attack{
+private:
+    CryptoPP::SHA3_256 hash_f;
+
+    message target;
+    CryptoPP::byte trg_hash[32];
+
+    std::map<uint32_t, std::string>* mp;
+    bool trial(const std::string& candidate, uint32_t& cmp_cand); 
+public:
+    void set_target(const std::string& trg);
+
+    //ensure that 'to' has enough space! (32 bytes)
+    void get_trg_hash(CryptoPP::byte* to);
+
+    void search_inc(collision& to, int fuse = 1<<20);
+    void search_alt(collision& to, int fuse = 1<<20);
+
+    birthday_attack();
+    ~birthday_attack();
 };

@@ -10,6 +10,7 @@ set(MAIN_DIR ${CMAKE_SOURCE_DIR}/main)
 set(SOURCES
     ${SOURCE_DIR}/message.cpp
     ${SOURCE_DIR}/random_search.cpp
+    ${SOURCE_DIR}/birthday_attack.cpp
 )
 
 find_package(cryptopp CONFIG REQUIRED)

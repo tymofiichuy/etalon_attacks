@@ -5,18 +5,22 @@ using namespace CryptoPP;
 
 int main(){
     random_search rs;
+    birthday_attack ba;
     vector<string> res;
+    collision col;
 
-    rs.set_target("sensei_nia_niaa_niaaa_niaaaa");
+    // rs.set_target("sensei_nia_niaa_niaaa_niaaaa");
+    ba.set_target("sensei_nia_niaa_niaaa_niaaaa");
     try{
-        rs.search_inc(res, 5);        
+        //rs.search_inc(res, 5);
+        ba.search_alt(col);       
     }
     catch(runtime_error err){
         cerr << err.what();
         return 1;
     }
 
-    cout << res[0] << "\n" << res[1] << "\n" << res[2] << "\n" << res[3] << "\n" << res[4] << "\n" << res[5];
+    cout << col.first << " " << col.second;
 
     return 0;
 }
