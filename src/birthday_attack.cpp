@@ -43,7 +43,7 @@ bool birthday_attack::trial(const string& candidate, uint32_t& cand){
     return !(mp->insert({cmp_cand, candidate}).second);
 }
 
-void birthday_attack::search_inc(collision& to, int fuse){
+void birthday_attack::search_inc(collision& to, vector<int>& counter_v, int fuse){
     if(target.init_msg.empty()){
         throw runtime_error("empty message");
     }
@@ -60,16 +60,18 @@ void birthday_attack::search_inc(collision& to, int fuse){
         if(trial(candidate, cmp_cand)){
             to.first = mp->find(cmp_cand)->second;
             to.second = candidate;
+            counter_v.push_back(f_counter+1);
             break;
         }
         f_counter++;
         if(f_counter>fuse){
+            counter_v.push_back(fuse);
             throw runtime_error("fuse lock");
         }
     }
 }
 
-void birthday_attack::search_alt(collision& to, int fuse){
+void birthday_attack::search_alt(collision& to, vector<int>& counter_v, int fuse){
     if(target.init_msg.empty()){
         throw runtime_error("empty message");
     }
@@ -86,10 +88,12 @@ void birthday_attack::search_alt(collision& to, int fuse){
         if(trial(candidate, cmp_cand)){
             to.first = mp->find(cmp_cand)->second;
             to.second = candidate;
+            counter_v.push_back(f_counter+1);
             break;
         }
         f_counter++;
         if(f_counter>fuse){
+            counter_v.push_back(fuse);
             throw runtime_error("fuse lock");
         }
     }

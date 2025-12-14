@@ -51,8 +51,8 @@ public:
     //ensure that 'to' has enough space! (32 bytes)
     void get_trg_hash(CryptoPP::byte* to);
 
-    void search_inc(std::vector<std::string>& to, int iter, int fuse = 1<<20);
-    void search_alt(std::vector<std::string>& to, int iter, int fuse = 1<<20);
+    void search_inc(std::vector<std::string>& to, std::vector<int>& counter_v, int iter, int fuse = 1<<20);
+    void search_alt(std::vector<std::string>& to, std::vector<int>& counter_v, int iter, int fuse = 1<<20);
 };
 
 class birthday_attack{
@@ -70,8 +70,8 @@ public:
     //ensure that 'to' has enough space! (32 bytes)
     void get_trg_hash(CryptoPP::byte* to);
 
-    void search_inc(collision& to, int fuse = 1<<20);
-    void search_alt(collision& to, int fuse = 1<<20);
+    void search_inc(collision& to, std::vector<int>& counter_v, int fuse = 1<<20);
+    void search_alt(collision& to, std::vector<int>& counter_v, int fuse = 1<<20);
 
     birthday_attack();
     ~birthday_attack();

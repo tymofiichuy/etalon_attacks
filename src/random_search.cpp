@@ -34,7 +34,7 @@ bool random_search::trial(const string& candidate){
     return (cmp_trg == cmp_cand);
 }
 
-void random_search::search_inc(std::vector<std::string>& to, int iter, int fuse){
+void random_search::search_inc(vector<string>& to, vector<int>& counter_v, int iter, int fuse){
     if(target.init_msg.empty()){
         throw runtime_error("empty message");
     }
@@ -50,17 +50,19 @@ void random_search::search_inc(std::vector<std::string>& to, int iter, int fuse)
         if(trial(candidate)){
             if(count(to.begin(), to.end(), candidate)==0){
                 to.push_back(candidate);
+                counter_v.push_back(f_counter+1);
                 curr++;
             }
         }
         f_counter++;
         if(f_counter>fuse){
+            counter_v.push_back(fuse);
             throw runtime_error("fuse lock");
         }
     }
 }
 
-void random_search::search_alt(std::vector<std::string>& to, int iter, int fuse){
+void random_search::search_alt(vector<string>& to, vector<int>& counter_v, int iter, int fuse){
     if(target.init_msg.empty()){
         throw runtime_error("empty message");
     }
@@ -76,11 +78,13 @@ void random_search::search_alt(std::vector<std::string>& to, int iter, int fuse)
         if(trial(candidate)){
             if(count(to.begin(), to.end(), candidate)==0){
                 to.push_back(candidate);
+                counter_v.push_back(f_counter+1);
                 curr++;
             }
         }
         f_counter++;
         if(f_counter>fuse){
+            counter_v.push_back(fuse);
             throw runtime_error("fuse lock");
         }
     }
